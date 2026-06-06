@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRIAN ─ 日本旅行誌</title>
+
+  <!-- Bootstrap 5 CDN：切版骨架還是靠它 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts：雜誌編輯風字體 -->
+  <!-- Playfair Display = 英文大標（優雅花美男感）；Noto Serif TC = 中文襯線（雜誌內文感） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Noto+Serif+TC:wght@300;400;600;900&display=swap" rel="stylesheet">
+
+  <!-- ===== 自訂樣式：所有美化都集中在這裡，方便修改 ===== -->
+  <style>
+    :root {
+      --ink: #111;        /* 主黑色，想調深淺改這裡 */
+      --paper: #fff;      /* 主白色 */
+      --line: #111;       /* 分隔線顏色 */
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Serif TC", serif;   /* 全站中文內文用襯線字 */
+      position: relative;   /* 讓底下的背景層定位用 */
+    }
+
+    /* ---- 全頁隱形背景 ---- */
+    /* 用獨立一層 ::before 來放圖，只有這層半透明，文字內容不受影響 */
+    body::before {
+      content: "";
+      position: fixed;          /* 固定不跟著捲動，整頁都是同一張臉 HEHE */
+      inset: 0;                 /* 等同 top/right/bottom/left 都 0，鋪滿視窗 */
+      background-image: url("img/888.jpg");
+      background-size: cover;   /* 鋪滿、裁切置中 */
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.25;            /* 透明度 */
+      z-index: -1;              /* 壓在所有內容後面 */
+      pointer-events: none;     /* 不擋滑鼠點擊 */
+    }
+
+    /* ---- 頂部刊頭：像雜誌封面的報頭 ---- */
+    .masthead {
+      border-bottom: 3px solid var(--line);
+      padding: 24px 0 16px;
+    }
+    .masthead .title-en {
+      font-family: "Playfair Display", serif;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1;
+      margin: 0;
+    }
+    .masthead .subtitle {
+      letter-spacing: 0.4em;   /* 中文拉開字距，編輯風關鍵 */
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 8px;
+    }
+    .masthead .issue {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* ---- 大標 hero ---- */
+    .hero {
+      padding: 70px 0 50px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero .big {
+      font-family: "Noto Serif TC", serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      line-height: 1.3;
+      letter-spacing: 0.05em;
+    }
+    .hero .lead-en {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      color: #555;
+      letter-spacing: 0.1em;
+    }
+
+    /* ---- 每篇圖文區塊 ---- */
+    .entry {
+      padding: 50px 0;
+      border-bottom: 1px solid #ddd;   /* 篇與篇之間的細線 */
+    }
+    .entry img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;       /* 裁切置中，不變形 */
+      filter: grayscale(15%);  /* 微微去飽和，更有雜誌感；不想要就刪這行 */
+    }
+    /* 大編號，雜誌目錄常見手法 */
+    .entry .num {
+      font-family: "Playfair Display", serif;
+      font-weight: 900;
+      font-size: 3rem;
+      line-height: 1;
+      border-bottom: 2px solid var(--ink);
+      display: inline-block;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+    }
+    .entry .hitokoto {
+      font-weight: 600;
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      line-height: 2;
+      letter-spacing: 0.06em;
+    }
+
+    footer {
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 40px 0;
+      text-align: center;
+    }
+    footer .title-en {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 刊頭：用 container 置中 ===== -->
+  <header class="masthead">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end flex-wrap">
+        <h1 class="title-en">BRIAN</h1>
+        <span class="issue">Vol. 1 ─ JAPAN</span>
+      </div>
+      <p class="subtitle">日 本 旅 行 誌</p>
+    </div>
+  </header>
+
+  <!-- ===== hero 大標 ===== -->
+  <section class="hero">
+    <div class="container">
+      <p class="lead-en mb-2">No script in life.</p>
+      <h2 class="big mb-0">人生沒有劇本<br>只是偶爾會在日本</h2>
+    </div>
+  </section>
+
+  <!-- ===== 圖文區：每篇一個 entry，用 Bootstrap row/col 左右排 ===== -->
+  <main class="container">
+
+    <!-- 01 -->
+    <article class="entry">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-7">
+          <img src="img/1.jpg" alt="照片1">
+        </div>
+        <div class="col-12 col-md-5">
+          <span class="num">01</span>
+          <p class="hitokoto">人生沒有劇本，只是偶爾會在日本；難過不靠酒精，只是偶爾東京。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02：圖放右邊，order class 換邊 -->
+    <article class="entry">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-5 order-md-1 order-2">
+          <span class="num">02</span>
+          <p class="hitokoto">期末壓力好想逃，於是我搭上樂桃。</p>
+        </div>
+        <div class="col-12 col-md-7 order-md-2 order-1">
+          <img src="img/2.jpg" alt="照片2">
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="entry">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-7">
+          <img src="img/3.jpg" alt="照片3">
+        </div>
+        <div class="col-12 col-md-5">
+          <span class="num">03</span>
+          <p class="hitokoto">夏天吃火鍋，越吃人越多。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04：圖放右邊 -->
+    <article class="entry">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-5 order-md-1 order-2">
+          <span class="num">04</span>
+          <p class="hitokoto">日本買衣服，問你服不服。</p>
+        </div>
+        <div class="col-12 col-md-7 order-md-2 order-1">
+          <img src="img/4.jpg" alt="照片4">
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="entry">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-7">
+          <img src="img/5.jpg" alt="照片5">
+        </div>
+        <div class="col-12 col-md-5">
+          <span class="num">05</span>
+          <p class="hitokoto">這是我的日本老婆一號。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06：圖放右邊 -->
+    <article class="entry">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-5 order-md-1 order-2">
+          <span class="num">06</span>
+          <p class="hitokoto">這是我的日本老婆二號。</p>
+        </div>
+        <div class="col-12 col-md-7 order-md-2 order-1">
+          <img src="img/6.jpg" alt="照片6">
+        </div>
+      </div>
+    </article>
+
+    <!-- 07：整排寬，當收尾 -->
+    <article class="entry border-0">
+      <div class="row g-4">
+        <div class="col-12">
+          <img src="img/7.jpg" alt="照片7" style="max-height:520px;">
+        </div>
+        <div class="col-12 text-center">
+          <span class="num">07</span>
+          <p class="hitokoto">天皇陛下　万歳🙌万歳🙌万歳🙌</p>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ===== footer ===== -->
+  <footer>
+    <p class="title-en mb-1">BRIAN ─ JAPAN</p>
+    <p class="mb-0" style="letter-spacing:0.3em; font-size:0.8rem;">日 本 旅 行 誌 · 網 頁 設 計 作 業</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
